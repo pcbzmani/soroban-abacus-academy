@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soroban Studio — Step-by-Step Abacus Mastery (Basics to Advanced)</title>
+  <meta name="description" content="Learn the Japanese Soroban abacus step by step from absolute basics to advanced mental math (Anzan), multiplication, division, and speed drills." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232C1E16'/%3E%3Crect x='4' y='14' width='24' height='3' rx='1.5' fill='%23EDE4D3'/%3E%3Cellipse cx='16' cy='9' rx='7' ry='3.5' fill='%23D08A54'/%3E%3Cellipse cx='16' cy='22' rx='7' ry='3.5' fill='%23C87B49'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#learn" class="brand" id="brand-home" aria-label="Soroban Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-bead top"></span>
+          <span class="brand-bar"></span>
+          <span class="brand-bead bot"></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Soroban Studio</span>
+          <span class="brand-sub">Abacus Mastery</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-view="learn" id="nav-learn">Curriculum</button>
+        <button class="nav-tab" data-view="practice" id="nav-practice">Practice Dojo</button>
+        <button class="nav-tab" data-view="anzan" id="nav-anzan">Flash Anzan</button>
+        <button class="nav-tab" data-view="sandbox" id="nav-sandbox">Free Soroban</button>
+        <button class="nav-tab" data-view="gear" id="nav-gear">What to Buy</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="streak-chip" id="streak-chip" title="Lessons completed">
+          <span class="chip-num" id="header-completed">0/24</span>
+          <span class="chip-label">Lessons</span>
+        </div>
+        <button class="icon-btn" id="btn-sound" aria-label="Toggle wooden bead sound" title="Toggle bead sound">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        </button>
+        <button class="icon-btn" id="btn-formulas" aria-label="Open formula reference" title="Formula cheat sheet">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </button>
+        <button class="icon-btn" id="btn-backup" aria-label="Backup or restore progress" title="Save / Restore Progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== VIEW 1: CURRICULUM ==================== -->
+    <section id="view-learn" class="view active" aria-labelledby="learn-heading">
+      <!-- Curriculum Overview -->
+      <div id="curriculum-overview">
+        <div class="hero-band">
+          <div class="hero-copy">
+            <p class="eyebrow">8 Levels · 24 Guided Interactive Lessons</p>
+            <h1 id="learn-heading">Master the Abacus from First Bead to Mental Speed.</h1>
+            <p class="hero-lead">
+              Learn the authentic Japanese <strong>Soroban (1:4)</strong> method through hands-on bead walkthroughs, finger technique cues, Small &amp; Big Friend rules, multiplication, division, and Flash Anzan mental calculation.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" id="btn-continue-lesson">Start Lesson 1: Anatomy of the Soroban</button>
+              <button class="btn btn-secondary" data-jump="gear" id="btn-hero-gear">Which Abacus Should I Buy?</button>
+            </div>
+          </div>
+
+          <div class="progress-panel" aria-label="Your learning progress">
+            <div class="progress-top">
+              <span class="progress-label">Course Mastery</span>
+              <span class="progress-pct" id="mastery-pct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mastery-bar-wrap">
+              <div class="progress-fill" id="mastery-bar" style="width: 0%"></div>
+            </div>
+            <div class="progress-stats">
+              <div>
+                <span class="stat-val" id="stat-lessons">0 / 24</span>
+                <span class="stat-key">Lessons Done</span>
+              </div>
+              <div>
+                <span class="stat-val" id="stat-drills">0</span>
+                <span class="stat-key">Drills Solved</span>
+              </div>
+              <div>
+                <span class="stat-val" id="stat-anzan">—</span>
+                <span class="stat-key">Best Anzan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-tool-banner" aria-label="Recommended physical abacus tool">
+          <div class="home-tool-media">
+            <img src="assets/soroban-17-student.jpg" alt="17-column Japanese Soroban abacus (1:4 bead layout) with quick-reset button" loading="lazy" />
+          </div>
+          <div class="home-tool-body">
+            <div class="home-tool-top">
+              <span class="verdict-badge">Recommended Physical Tool</span>
+              <span class="tool-price-pill">~$10 – $18 USD <small>(≈ 35 – 65 QAR)</small></span>
+            </div>
+            <h3>17-Column Japanese Soroban (1:4 Layout) with Quick-Reset Button</h3>
+            <p>Practice alongside this app with a real <strong>1 upper + 4 lower bead</strong> Soroban. Avoid 10-bead preschool frames or 2:5 Chinese Suanpans.</p>
+          </div>
+          <div class="home-tool-cta">
+            <button class="btn btn-secondary" data-jump="gear">Full Buying Guide &amp; Photos →</button>
+          </div>
+        </div>
+
+        <div class="tier-filter-bar" role="tablist" aria-label="Filter curriculum by tier">
+          <button class="filter-btn active" data-tier="all">All 8 Levels</button>
+          <button class="filter-btn" data-tier="beginner">Beginner (Levels 1–2)</button>
+          <button class="filter-btn" data-tier="intermediate">Intermediate (Levels 3–5)</button>
+          <button class="filter-btn" data-tier="advanced">Advanced (Levels 6–8)</button>
+        </div>
+
+        <div id="levels-container" class="levels-container"></div>
+      </div>
+
+      <!-- Active Lesson Player -->
+      <div id="lesson-player" class="lesson-player hidden" aria-live="polite">
+        <div class="lesson-topbar">
+          <button class="btn btn-ghost" id="btn-back-curriculum">← All Lessons</button>
+          <div class="lesson-crumb">
+            <span id="lesson-level-tag" class="level-tag">Level 1</span>
+            <h2 id="lesson-title">Lesson Title</h2>
+          </div>
+          <div class="lesson-phase-tabs">
+            <button class="phase-pill active" id="phase-tab-learn" data-phase="learn">1. Learn</button>
+            <button class="phase-pill" id="phase-tab-guided" data-phase="guided">2. Guided Steps</button>
+            <button class="phase-pill" id="phase-tab-quiz" data-phase="quiz">3. Mastery Check</button>
+          </div>
+        </div>
+
+        <!-- Phase 1: Concept Explanation -->
+        <div id="lesson-phase-learn" class="lesson-panel">
+          <div class="concept-grid">
+            <div class="concept-main">
+              <div class="concept-kicker" id="lesson-subtitle"></div>
+              <div id="lesson-explanation" class="prose"></div>
+              <div id="lesson-formula-box" class="formula-callout hidden"></div>
+              <div id="lesson-finger-tip" class="finger-tip-box"></div>
+              <div class="phase-actions">
+                <button class="btn btn-primary" id="btn-start-guided">Start Guided Bead Practice →</button>
+              </div>
+            </div>
+            <aside class="concept-side">
+              <h3>Key Takeaways</h3>
+              <ul id="lesson-takeaways" class="takeaway-list"></ul>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Phase 2: Step-by-Step Guided Walkthrough -->
+        <div id="lesson-phase-guided" class="lesson-panel hidden">
+          <div class="guided-coach-card">
+            <div class="guided-header">
+              <span class="step-counter" id="guided-step-counter">Step 1 of 4</span>
+              <span class="finger-badge" id="guided-finger-badge">Thumb ↑</span>
+            </div>
+            <p class="guided-prompt" id="guided-prompt"></p>
+            <p class="guided-hint" id="guided-hint"></p>
+            <div class="guided-feedback" id="guided-feedback" role="status"></div>
+          </div>
+
+          <div class="soroban-stage" id="lesson-soroban-mount"></div>
+
+          <div class="guided-controls">
+            <button class="btn btn-ghost" id="btn-guided-reset">Reset Step</button>
+            <button class="btn btn-secondary" id="btn-guided-demo">Show Me Move</button>
+            <button class="btn btn-primary hidden" id="btn-guided-next">Next Step →</button>
+          </div>
+        </div>
+
+        <!-- Phase 3: Mini Mastery Check -->
+        <div id="lesson-phase-quiz" class="lesson-panel hidden">
+          <div class="quiz-header-card">
+            <div class="quiz-meta">
+              <span id="quiz-progress">Problem 1 of 4</span>
+              <span id="quiz-score">Correct: 0</span>
+            </div>
+            <div class="quiz-problem-display" id="quiz-problem">Set 7 on the Soroban</div>
+            <p class="quiz-instruction" id="quiz-instruction">Slide the beads to match the answer, then click Check Answer.</p>
+            <div class="quiz-feedback" id="quiz-feedback" role="status"></div>
+          </div>
+
+          <div class="soroban-stage" id="quiz-soroban-mount"></div>
+
+          <div class="quiz-controls">
+            <button class="btn btn-ghost" id="btn-quiz-hint">Need a Hint?</button>
+            <button class="btn btn-primary" id="btn-quiz-check">Check Answer</button>
+            <button class="btn btn-primary hidden" id="btn-quiz-next">Next Problem →</button>
+          </div>
+
+          <div id="quiz-complete-banner" class="complete-banner hidden">
+            <div class="complete-stars" id="complete-stars">★★★</div>
+            <h3 id="complete-heading">Lesson Complete!</h3>
+            <p id="complete-summary"></p>
+            <div class="complete-actions">
+              <button class="btn btn-secondary" id="btn-retry-quiz">Practice Again</button>
+              <button class="btn btn-primary" id="btn-next-lesson">Continue to Next Lesson →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE DOJO ==================== -->
+    <section id="view-practice" class="view" aria-labelledby="practice-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Unlimited Interactive Drills</p>
+          <h1 id="practice-heading">Practice Dojo</h1>
+          <p class="section-sub">Build automatic finger memory by solving generated problems directly on the Soroban with real-time formula coaching.</p>
+        </div>
+        <div class="dojo-stats">
+          <div class="mini-stat"><span id="dojo-streak">0</span><small>Streak</small></div>
+          <div class="mini-stat"><span id="dojo-accuracy">—</span><small>Accuracy</small></div>
+          <div class="mini-stat"><span id="dojo-solved">0</span><small>Solved</small></div>
+        </div>
+      </div>
+
+      <div class="dojo-config-bar">
+        <label class="field">
+          <span>Topic</span>
+          <select id="dojo-topic">
+            <option value="direct">Level 1–2: Direct Add &amp; Subtract</option>
+            <option value="small">Level 3: Small Friends (5-Complement)</option>
+            <option value="big">Level 4: Big Friends (10-Complement)</option>
+            <option value="combo">Level 5: Combination Friends</option>
+            <option value="chain">Level 5+: 5-Number Chains</option>
+            <option value="mult">Level 6: Multiplication</option>
+            <option value="div">Level 7: Division</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Difficulty</span>
+          <select id="dojo-difficulty">
+            <option value="1">1-Digit (Starter)</option>
+            <option value="2" selected>2-Digit (Standard)</option>
+            <option value="3">3-Digit (Advanced)</option>
+          </select>
+        </label>
+        <label class="field toggle-field">
+          <input type="checkbox" id="dojo-hide-digits" />
+          <span>Hide rod digits (read beads)</span>
+        </label>
+        <button class="btn btn-secondary" id="btn-dojo-new">New Problem</button>
+      </div>
+
+      <div class="dojo-arena">
+        <div class="dojo-problem-card">
+          <div class="dojo-problem-expr" id="dojo-expr">24 + 13 = ?</div>
+          <p class="dojo-tip" id="dojo-tip">Set the first number on the right-hand rods, then add left-to-right.</p>
+          <div class="dojo-feedback" id="dojo-feedback" role="status"></div>
+        </div>
+
+        <div class="soroban-stage" id="dojo-soroban-mount"></div>
+
+        <div class="dojo-actions">
+          <button class="btn btn-ghost" id="btn-dojo-hint">Show Formula Hint</button>
+          <button class="btn btn-primary" id="btn-dojo-check">Check Soroban Value</button>
+          <button class="btn btn-secondary hidden" id="btn-dojo-next">Next Problem →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: FLASH ANZAN ==================== -->
+    <section id="view-anzan" class="view" aria-labelledby="anzan-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Level 8 · Mental Abacus Training</p>
+          <h1 id="anzan-heading">Flash Anzan Trainer</h1>
+          <p class="section-sub">Picture a mental Soroban in front of you. Watch each number flash, slide your imaginary beads, and type the final sum.</p>
+        </div>
+        <div class="dojo-stats">
+          <div class="mini-stat"><span id="anzan-best">—</span><small>Best Speed</small></div>
+          <div class="mini-stat"><span id="anzan-streak">0</span><small>Streak</small></div>
+        </div>
+      </div>
+
+      <div class="dojo-config-bar">
+        <label class="field">
+          <span>Digits</span>
+          <select id="anzan-digits">
+            <option value="1" selected>1-Digit (1–9)</option>
+            <option value="2">2-Digit (10–99)</option>
+            <option value="3">3-Digit (100–999)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Numbers</span>
+          <select id="anzan-count">
+            <option value="3">3 Numbers</option>
+            <option value="5" selected>5 Numbers</option>
+            <option value="8">8 Numbers</option>
+            <option value="12">12 Numbers</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Speed</span>
+          <select id="anzan-speed">
+            <option value="1600">Gentle (1.6s)</option>
+            <option value="1100" selected>Steady (1.1s)</option>
+            <option value="750">Brisk (0.75s)</option>
+            <option value="450">Master (0.45s)</option>
+          </select>
+        </label>
+        <label class="field toggle-field">
+          <input type="checkbox" id="anzan-sub" />
+          <span>Include Subtraction</span>
+        </label>
+      </div>
+
+      <div class="anzan-stage">
+        <div class="anzan-screen" id="anzan-screen" aria-live="assertive">
+          <div class="anzan-status" id="anzan-status">Press Start when ready</div>
+          <div class="anzan-number" id="anzan-number">Ready</div>
+          <div class="anzan-progress-dots" id="anzan-dots"></div>
+        </div>
+
+        <div class="anzan-controls" id="anzan-start-row">
+          <button class="btn btn-primary btn-lg" id="btn-anzan-start">Start Flash Sequence</button>
+        </div>
+
+        <form class="anzan-answer-row hidden" id="anzan-answer-form">
+          <label for="anzan-input" class="sr-only">Your mental sum</label>
+          <input type="number" id="anzan-input" class="anzan-input" placeholder="Enter sum…" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Check</button>
+          <button type="button" class="btn btn-ghost" id="btn-anzan-replay">Replay</button>
+        </form>
+
+        <div id="anzan-result" class="anzan-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FREE SOROBAN ==================== -->
+    <section id="view-sandbox" class="view" aria-labelledby="sandbox-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Full 13-Rod Virtual Soroban</p>
+          <h1 id="sandbox-heading">Free Soroban Sandbox</h1>
+          <p class="section-sub">Explore numbers freely, practice finger movements, or test yourself with instant bead-setting challenges.</p>
+        </div>
+        <div class="sandbox-readout">
+          <span class="readout-label">Current Value</span>
+          <span class="readout-val" id="sandbox-value">0</span>
+        </div>
+      </div>
+
+      <div class="dojo-config-bar">
+        <label class="field">
+          <span>Columns</span>
+          <select id="sandbox-rods">
+            <option value="5">5 Rods (up to 99,999)</option>
+            <option value="7">7 Rods (Millions)</option>
+            <option value="9" selected>9 Rods (Hundreds of Millions)</option>
+            <option value="13">13 Rods (Standard Compact)</option>
+          </select>
+        </label>
+        <label class="field toggle-field">
+          <input type="checkbox" id="sandbox-show-digits" checked />
+          <span>Show rod digits</span>
+        </label>
+        <label class="field toggle-field">
+          <input type="checkbox" id="sandbox-show-place" checked />
+          <span>Show place names</span>
+        </label>
+        <button class="btn btn-secondary" id="btn-sandbox-challenge">Random Number Challenge</button>
+        <button class="btn btn-ghost" id="btn-sandbox-clear">Reset All Beads</button>
+      </div>
+
+      <div id="sandbox-challenge-bar" class="challenge-bar hidden">
+        <span id="sandbox-challenge-text">Set 4,827 on the Soroban!</span>
+        <span id="sandbox-challenge-status" class="challenge-status"></span>
+        <button class="btn btn-ghost btn-sm" id="btn-sandbox-end-challenge">Exit Challenge</button>
+      </div>
+
+      <div class="soroban-stage" id="sandbox-soroban-mount"></div>
+
+      <div class="quick-set-bar">
+        <span class="quick-label">Jump to number:</span>
+        <button class="chip-btn" data-set="0">0</button>
+        <button class="chip-btn" data-set="5">5</button>
+        <button class="chip-btn" data-set="9">9</button>
+        <button class="chip-btn" data-set="42">42</button>
+        <button class="chip-btn" data-set="1234">1,234</button>
+        <button class="chip-btn" data-set="98765">98,765</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: WHAT TO BUY (EQUIPMENT GUIDE) ==================== -->
+    <section id="view-gear" class="view" aria-labelledby="gear-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Physical Tool Buying Guide &amp; Desk Setup</p>
+          <h1 id="gear-heading">What Abacus Tool Should You Purchase?</h1>
+          <p class="section-sub">Choosing the right physical abacus makes learning 3× faster. Here is the exact hardware specification used by top Soroban academies worldwide.</p>
+        </div>
+      </div>
+
+      <div class="gear-verdict gear-verdict-grid">
+        <div>
+          <div class="verdict-badge">Top Recommendation</div>
+          <h2>Buy a <strong>17-Column Japanese Soroban</strong> (1:4 Bead Layout) with a Quick-Reset Button</h2>
+          <div class="gear-verdict-price-row">
+            <span class="tool-price-pill">~$10 – $18 USD <small>(≈ 35 – 65 QAR)</small></span>
+          </div>
+          <p>
+            Make sure every column has <strong>1 upper bead (Heaven = 5)</strong> and <strong>4 lower beads (Earth = 1 each)</strong>. This 1:4 Soroban layout is the exact instrument taught in modern Japanese, Indian, and international abacus curricula — and matches this app bead for bead.
+          </p>
+        </div>
+        <div class="gear-verdict-photo">
+          <img src="assets/soroban-17-student.jpg" alt="17-column Japanese Soroban abacus with 1 upper bead, 4 lower beads per rod, unit dots, and top reset button" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="gear-tiers">
+        <article class="tier-card">
+          <div class="tier-photo">
+            <img src="assets/soroban-17-student.jpg" alt="17-Column Student ABS Japanese Soroban with push-button reset" loading="lazy" />
+            <div class="tier-photo-caption">17-Column ABS Soroban · 1:4 layout + top quick-reset button</div>
+          </div>
+          <div class="tier-top">
+            <span class="tier-tag">Best for Beginners &amp; Students</span>
+            <div class="tier-price-stack">
+              <span class="tier-price">~$10 – $18 USD</span>
+              <span class="tier-price-sub">≈ 35 – 65 QAR</span>
+            </div>
+          </div>
+          <h3>17-Column Student ABS Soroban (with Reset Button)</h3>
+          <p>Lightweight, durable, and features a top push-button that snaps all beads back to zero in one press — ideal while learning fundamentals and drilling speed.</p>
+          <ul class="check-list">
+            <li>17 rods (plenty of room for multi-digit multiplication &amp; division)</li>
+            <li>Sharp diamond-edged (bicone) beads for fast thumb/index flicks</li>
+            <li>Built-in mechanical reset bar saves hours during drills</li>
+            <li><strong>Search terms:</strong> "17-column Japanese Soroban abacus with reset button" (e.g., <em>Yellow Mountain Imports 17-Column</em> or <em>Tomoe Standard Student</em>)</li>
+          </ul>
+        </article>
+
+        <article class="tier-card">
+          <div class="tier-photo">
+            <img src="assets/soroban-23-wooden.jpg" alt="23-Column handcrafted wooden Japanese Soroban with natural birch beads" loading="lazy" />
+            <div class="tier-photo-caption">23-Column Wooden Soroban · Birch beads, walnut frame</div>
+          </div>
+          <div class="tier-top">
+            <span class="tier-tag">Best Long-Term Upgrade</span>
+            <div class="tier-price-stack">
+              <span class="tier-price">~$25 – $50 USD</span>
+              <span class="tier-price-sub">≈ 90 – 185 QAR</span>
+            </div>
+          </div>
+          <h3>23-Column Wooden Soroban (Birch / Boxwood)</h3>
+          <p>The authentic Japanese school &amp; certification standard. Natural wood beads glide with silky friction (neither too slippery nor too stiff) and produce a crisp acoustic click.</p>
+          <ul class="check-list">
+            <li>23 rods — full certification &amp; competition capacity</li>
+            <li>No reset button (you learn the classic index-finger sweep clear)</li>
+            <li>Slightly heavier frame stays steady on your desk</li>
+            <li><strong>Search terms:</strong> "Tomoe Soroban 23-column birch" (made in Japan)</li>
+          </ul>
+        </article>
+
+        <article class="tier-card">
+          <div class="tier-top">
+            <span class="tier-tag">Helpful Accessories</span>
+            <div class="tier-price-stack">
+              <span class="tier-price">~$5 – $15 USD</span>
+              <span class="tier-price-sub">≈ 20 – 55 QAR</span>
+            </div>
+          </div>
+          <h3>Non-Slip Mat &amp; Practice Setup</h3>
+          <p>Small desk details dramatically improve speed and reduce hand fatigue as you move past Level 3.</p>
+          <ul class="check-list">
+            <li><strong>Thin silicone/felt mat (~$5 / 20 QAR):</strong> Keeps lightweight plastic Sorobans from sliding mid-calculation</li>
+            <li><strong>Short mechanical pencil (~$3 / 10 QAR):</strong> Advanced learners hold a pencil tucked in their ring/pinky fingers while flicking beads with thumb &amp; index</li>
+            <li><strong>13-column Soroban (~$8–$12 / 30–45 QAR):</strong> Optional compact choice for young kids (ages 5–7) or travel, though 17 columns lasts all the way to advanced division</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="avoid-box">
+        <h3>What NOT to Buy (Common Beginner Mistakes)</h3>
+        <div class="avoid-grid">
+          <div class="avoid-item">
+            <h4>Avoid 10-Bead Rainbow Toy Frames</h4>
+            <p>Preschool wooden frames with 10 colorful beads per row do <em>not</em> have a 5-bead upper deck. They cannot teach Small Friends, Big Friends, or mental Soroban speed.</p>
+          </div>
+          <div class="avoid-item">
+            <h4>Avoid 2:5 Chinese Suanpan (for this course)</h4>
+            <p>Traditional Chinese Suanpans have 2 beads on top and 5 on the bottom. They are heavier and slower for modern Soroban &amp; Flash Anzan methods.</p>
+          </div>
+          <div class="avoid-item">
+            <h4>Avoid Loose / Rattling Beads</h4>
+            <p>Ultra-cheap toy abacuses have beads that slide down by gravity when tilted slightly. Good Soroban beads stay firmly in place until flicked.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="posture-card">
+        <h3>Correct Hand Posture (Practice This From Day 1)</h3>
+        <div class="posture-steps">
+          <div class="posture-step">
+            <span class="p-num">1</span>
+            <div>
+              <h4>Left Hand Anchors the Frame</h4>
+              <p>Rest your left thumb and index/middle fingers lightly on the left edge of the frame so the Soroban never shifts.</p>
+            </div>
+          </div>
+          <div class="posture-step">
+            <span class="p-num">2</span>
+            <div>
+              <h4>Right Thumb Moves Earth Beads UP</h4>
+              <p>Use only the tip of your right thumb to push the lower (1-value) beads up toward the reckoning bar.</p>
+            </div>
+          </div>
+          <div class="posture-step">
+            <span class="p-num">3</span>
+            <div>
+              <h4>Right Index Finger Does Everything Else</h4>
+              <p>Use your right index finger to push Earth beads down AND to move the Heaven (5-value) bead both down and up.</p>
+            </div>
+          </div>
+          <div class="posture-step">
+            <span class="p-num">4</span>
+            <div>
+              <h4>Pinch Simultaneously for 6, 7, 8, 9</h4>
+              <p>To add 6, 7, 8, or 9 in one motion, pinch the Heaven bead down with your index finger and Earth beads up with your thumb at the exact same instant.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FORMULA CHEAT SHEET MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="modal-formulas" role="dialog" aria-modal="true" aria-labelledby="modal-formulas-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="modal-formulas-title">Soroban Formula Reference</h2>
+        <button class="icon-btn modal-close" data-close="modal-formulas" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body formula-ref-grid">
+        <div class="ref-group">
+          <h3>Small Friends (5-Complements)</h3>
+          <p class="ref-note">Use when lower beads aren't enough, and the 5-bead is available.</p>
+          <div class="ref-cols">
+            <div>
+              <h4>Addition (+)</h4>
+              <ul>
+                <li><code>+4 = +5 − 1</code></li>
+                <li><code>+3 = +5 − 2</code></li>
+                <li><code>+2 = +5 − 3</code></li>
+                <li><code>+1 = +5 − 4</code></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Subtraction (−)</h4>
+              <ul>
+                <li><code>−4 = −5 + 1</code></li>
+                <li><code>−3 = −5 + 2</code></li>
+                <li><code>−2 = −5 + 3</code></li>
+                <li><code>−1 = −5 + 4</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ref-group">
+          <h3>Big Friends (10-Complements)</h3>
+          <p class="ref-note">Use when the rod overflows 9 (carry +10 left) or borrows 10 from the left rod.</p>
+          <div class="ref-cols">
+            <div>
+              <h4>Addition (+)</h4>
+              <ul>
+                <li><code>+9 = +10 − 1</code></li>
+                <li><code>+8 = +10 − 2</code></li>
+                <li><code>+7 = +10 − 3</code></li>
+                <li><code>+6 = +10 − 4</code></li>
+                <li><code>+5 = +10 − 5</code></li>
+                <li><code>+4 = +10 − 6</code></li>
+                <li><code>+3 = +10 − 7</code></li>
+                <li><code>+2 = +10 − 8</code></li>
+                <li><code>+1 = +10 − 9</code></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Subtraction (−)</h4>
+              <ul>
+                <li><code>−9 = −10 + 1</code></li>
+                <li><code>−8 = −10 + 2</code></li>
+                <li><code>−7 = −10 + 3</code></li>
+                <li><code>−6 = −10 + 4</code></li>
+                <li><code>−5 = −10 + 5</code></li>
+                <li><code>−4 = −10 + 6</code></li>
+                <li><code>−3 = −10 + 7</code></li>
+                <li><code>−2 = −10 + 8</code></li>
+                <li><code>−1 = −10 + 9</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ref-group">
+          <h3>Combination Friends (5 &amp; 10 Together)</h3>
+          <p class="ref-note">Use when carrying/borrowing 10 AND the 5-bead must also flip.</p>
+          <div class="ref-cols">
+            <div>
+              <h4>Addition (+)</h4>
+              <ul>
+                <li><code>+6 = +10 − 5 + 1</code></li>
+                <li><code>+7 = +10 − 5 + 2</code></li>
+                <li><code>+8 = +10 − 5 + 3</code></li>
+                <li><code>+9 = +10 − 5 + 4</code></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Subtraction (−)</h4>
+              <ul>
+                <li><code>−6 = −10 + 5 − 1</code></li>
+                <li><code>−7 = −10 + 5 − 2</code></li>
+                <li><code>−8 = −10 + 5 − 3</code></li>
+                <li><code>−9 = −10 + 5 − 4</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BACKUP / RESTORE PROGRESS MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="modal-backup-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-backup-title">Your Saved Progress</h2>
+        <button class="icon-btn modal-close" data-close="modal-backup" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Your progress is automatically saved in this browser. Export a backup file anytime to move your progress to another phone or computer.</p>
+        <div class="backup-actions">
+          <button class="btn btn-primary" id="btn-export-progress">Download Progress Backup (.json)</button>
+          <label class="btn btn-secondary file-btn">
+            Import Backup File
+            <input type="file" id="input-import-progress" accept="application/json" class="hidden" />
+          </label>
+          <button class="btn btn-danger-ghost" id="btn-reset-progress">Reset All Progress</button>
+        </div>
+        <p class="backup-msg" id="backup-msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Soroban Studio — Japanese 1:4 Abacus Curriculum</span>
+      <span>Tip: Click any bead directly or use the Reset button on the right of the frame.</span>
+    </div>
+  </footer>
+
+  <script src="js/sound.js"></script>
+  <script src="js/soroban.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
